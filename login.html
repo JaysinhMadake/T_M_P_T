@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center h-screen px-4">
+
+    <div class="w-full max-w-md p-8 space-y-6 form-container rounded-2xl shadow-2xl">
+        <div class="text-center">
+            <svg class="mx-auto h-12 w-auto text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-6 text-3xl font-bold text-gray-900">
+                Welcome Back!
+            </h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Log in to continue your progress.
+            </p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="mt-8 space-y-6">
+            <div class="space-y-4">
+                 <div class="relative">
+                     <input id="username" name="username" type="text" required class="peer h-10 w-full border-b-2 border-gray-300 text-gray-900 placeholder-transparent focus:outline-none focus:border-indigo-600" placeholder="Username">
+                     <label for="username" class="absolute left-0 -top-3.5 text-gray-600 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm">Username</label>
+                </div>
+                 <div class="relative">
+                    <input id="password" name="password" type="password" required class="peer h-10 w-full border-b-2 border-gray-300 text-gray-900 placeholder-transparent focus:outline-none focus:border-indigo-600" placeholder="Password">
+                    <label for="password" class="absolute left-0 -top-3.5 text-gray-600 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm">Password</label>
+                </div>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="error-message" class="text-red-500 text-sm text-center h-4"></div>
+
+            <div>
+                <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform transform hover:scale-105 shadow-lg">
+                    Log In
+                </button>
+            </div>
+        </form>
+        <!-- End Login Form -->
+
+        <p class="mt-4 text-center text-sm text-gray-600">
+            Don't have an account?
+            <a href="signup.html" class="font-medium text-indigo-600 hover:text-indigo-500 hover:underline">
+                Sign up
+            </a>
+        </p>
+    </div>
+
+    <script>
+        // JavaScript logic remains the same
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            errorMessage.textContent = '';
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const foundUser = users.find(user => user.username === username && user.password === password);
+
+            if (foundUser) {
+                sessionStorage.setItem('loggedInUser', username);
+                window.location.href = 'index.html';
+            } else {
+                errorMessage.textContent = 'Invalid username or password.';
+            }
+        });
+    </script>
+
+</body>
+</html>
+
